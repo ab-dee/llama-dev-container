@@ -1,0 +1,21 @@
+services:
+  devcontainer:
+    image: ghcr.io/ggml-org/llama.cpp:full
+    container_name: llama-dev-container
+    volumes:
+      - ./workspace:/workspace:cached
+      - .:/opt/repo:ro
+      - devcontainer-home:/root
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ~/.Xauthority:/root/.Xauthority:rw
+    environment:
+      - DISPLAY=host.docker.internal:0
+      - XAUTHORITY=/root/.Xauthority
+    entrypoint: /bin/sh
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    command: -c "sleep infinity"
+
+volumes:
+  devcontainer-home:

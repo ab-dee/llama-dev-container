@@ -1,0 +1,32 @@
+{
+	"name": "llama-dev-container",
+	"dockerComposeFile": ["../docker-compose.yml"],
+	"service": "devcontainer",
+	"shutdownAction": "none",
+	"workspaceFolder": "/workspace",
+	"features": {
+		"ghcr.io/devcontainers/features/node:1": {},
+		"ghcr.io/devcontainers/features/github-cli:1": {}
+	},
+	"remoteEnv": {
+		"PATH": "/app:/root/.local/bin:/root/.opencode/bin:${containerEnv:PATH}",
+		"LD_LIBRARY_PATH": "/app"
+	},
+	"postCreateCommand": "bash /opt/repo/.devcontainer/setup.sh",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"eamodio.gitlens",
+				"streetsidesoftware.code-spell-checker",
+				"ms-python.python",
+				"dbaeumer.vscode-eslint"
+			],
+			"settings": {
+				"terminal.integrated.defaultProfile.linux": "zsh",
+				"editor.formatOnSave": true,
+				"files.trimTrailingWhitespace": true,
+				"git.autofetch": true
+			}
+		}
+	}
+}
